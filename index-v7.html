@@ -1,0 +1,1528 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kho Tài Liệu 9A8</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    :root, [data-theme="light"] {
+      --bg-page: #f8fafc;
+      --bg-card: #ffffff;
+      --bg-subtle: #f1f5f9;
+      --border-color: #e2e8f0;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --accent: #4f46e5;
+      --accent-hover: #4338ca;
+      --accent-soft: #eef2ff;
+      --accent-text: #4338ca;
+      --bg-pattern: none;
+    }
+
+    [data-theme="dark"] {
+      --bg-page: #0b1120;
+      --bg-card: #111827;
+      --bg-subtle: #1e293b;
+      --border-color: #334155;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent: #6366f1;
+      --accent-hover: #4f46e5;
+      --accent-soft: #1e1b4b;
+      --accent-text: #a5b4fc;
+      --bg-pattern: none;
+    }
+
+    [data-theme="noel"] {
+      --bg-page: #0f291e;
+      --bg-card: #163a2b;
+      --bg-subtle: #1f4d3a;
+      --border-color: #2d6a4f;
+      --text-main: #f8fafc;
+      --text-muted: #bbf7d0;
+      --accent: #dc2626;
+      --accent-hover: #b91c1c;
+      --accent-soft: #450a0a;
+      --accent-text: #fecaca;
+      --bg-pattern: radial-gradient(rgba(255,255,255,0.12) 1px, transparent 1px),
+                    radial-gradient(rgba(255,255,255,0.08) 1px, transparent 1px);
+    }
+
+    [data-theme="tet"] {
+      --bg-page: #450a0a;
+      --bg-card: #5c1111;
+      --bg-subtle: #7f1d1d;
+      --border-color: #991b1b;
+      --text-main: #fef3c7;
+      --text-muted: #fde68a;
+      --accent: #d97706;
+      --accent-hover: #b45309;
+      --accent-soft: #78350f;
+      --accent-text: #fef08a;
+      --bg-pattern: radial-gradient(rgba(253,230,138,0.14) 1px, transparent 1px);
+    }
+
+    [data-theme="ocean"] {
+      --bg-page: #0c2233;
+      --bg-card: #133147;
+      --bg-subtle: #1c4461;
+      --border-color: #26597d;
+      --text-main: #e0f2fe;
+      --text-muted: #7dd3fc;
+      --accent: #0ea5e9;
+      --accent-hover: #0284c7;
+      --accent-soft: #082f49;
+      --accent-text: #bae6fd;
+      --bg-pattern: none;
+    }
+
+    [data-theme="sunset"] {
+      --bg-page: #fff7ed;
+      --bg-card: #ffffff;
+      --bg-subtle: #ffedd5;
+      --border-color: #fed7aa;
+      --text-main: #431407;
+      --text-muted: #9a3412;
+      --accent: #ea580c;
+      --accent-hover: #c2410c;
+      --accent-soft: #ffedd5;
+      --accent-text: #c2410c;
+      --bg-pattern: none;
+    }
+
+    body {
+      background-color: var(--bg-page);
+      background-image: var(--bg-pattern);
+      background-size: 28px 28px, 44px 44px;
+      background-position: 0 0, 14px 14px;
+      color: var(--text-main);
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .theme-card {
+      background-color: var(--bg-card);
+      border-color: var(--border-color);
+      color: var(--text-main);
+    }
+
+    .theme-subtle {
+      background-color: var(--bg-subtle);
+      color: var(--text-main);
+    }
+
+    .theme-muted {
+      color: var(--text-muted);
+    }
+
+    .theme-input {
+      background-color: var(--bg-card);
+      border-color: var(--border-color);
+      color: var(--text-main);
+    }
+
+    .theme-btn-accent {
+      background-color: var(--accent);
+      color: #ffffff;
+    }
+    .theme-btn-accent:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .theme-badge {
+      background-color: var(--accent-soft);
+      color: var(--accent-text);
+    }
+
+    .theme-border {
+      border-color: var(--border-color);
+    }
+
+    .theme-link {
+      color: var(--accent-text);
+    }
+  </style>
+</head>
+<body class="min-h-screen">
+
+  <div class="max-w-5xl mx-auto px-4 py-8">
+    <!-- Header -->
+    <header class="flex flex-wrap items-center justify-between gap-4 mb-6">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl theme-btn-accent flex items-center justify-center shadow-sm">
+          <i data-lucide="book-open" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <h1 class="text-xl font-bold">Kho Tài Liệu 9A8</h1>
+          <p class="text-xs theme-muted">Chỉnh sửa tiêu đề, môn học, chủ đề nền, BXH từng đề & quản lý Admin</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <!-- Nút đổi chủ đề nền -->
+        <div class="relative">
+          <button id="btnThemeToggle" type="button" onclick="toggleThemeMenu()"
+            class="px-3 py-2 rounded-xl border theme-card text-xs font-semibold hover:opacity-90 transition flex items-center gap-1.5 shadow-sm">
+            <i data-lucide="palette" class="w-3.5 h-3.5"></i>
+            <span id="currentThemeLabel">Chủ đề: Đen</span>
+            <i data-lucide="chevron-down" class="w-3.5 h-3.5 opacity-70"></i>
+          </button>
+
+          <div id="themeMenu" class="hidden absolute right-0 mt-2 w-48 rounded-2xl border theme-card shadow-xl p-1.5 z-40">
+            <button onclick="setTheme('light')" class="w-full text-left px-3 py-2 rounded-xl text-xs font-medium hover:opacity-80 theme-subtle mb-1 flex items-center justify-between">
+              <span>☀️ Sáng (Mặc định)</span>
+              <span class="w-3 h-3 rounded-full bg-indigo-600"></span>
+            </button>
+            <button onclick="setTheme('dark')" class="w-full text-left px-3 py-2 rounded-xl text-xs font-medium hover:opacity-80 theme-subtle mb-1 flex items-center justify-between">
+              <span>🌙 Đen (Dark)</span>
+              <span class="w-3 h-3 rounded-full bg-slate-900 border border-slate-500"></span>
+            </button>
+            <button onclick="setTheme('noel')" class="w-full text-left px-3 py-2 rounded-xl text-xs font-medium hover:opacity-80 theme-subtle mb-1 flex items-center justify-between">
+              <span>🎄 Noel</span>
+              <span class="w-3 h-3 rounded-full bg-red-600 border border-emerald-400"></span>
+            </button>
+            <button onclick="setTheme('tet')" class="w-full text-left px-3 py-2 rounded-xl text-xs font-medium hover:opacity-80 theme-subtle mb-1 flex items-center justify-between">
+              <span>🧧 Tết</span>
+              <span class="w-3 h-3 rounded-full bg-amber-500 border border-red-400"></span>
+            </button>
+            <button onclick="setTheme('ocean')" class="w-full text-left px-3 py-2 rounded-xl text-xs font-medium hover:opacity-80 theme-subtle mb-1 flex items-center justify-between">
+              <span>🌊 Đại dương</span>
+              <span class="w-3 h-3 rounded-full bg-sky-500"></span>
+            </button>
+            <button onclick="setTheme('sunset')" class="w-full text-left px-3 py-2 rounded-xl text-xs font-medium hover:opacity-80 theme-subtle flex items-center justify-between">
+              <span>🌅 Hoàng hôn</span>
+              <span class="w-3 h-3 rounded-full bg-orange-500"></span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Trạng thái & Đăng nhập Admin -->
+        <span id="adminBadge" class="hidden px-3 py-2 rounded-xl theme-badge text-xs font-semibold">Admin</span>
+        <button id="btnAuth" type="button" onclick="openAuthModal()"
+          class="px-3 py-2 rounded-xl border theme-card text-xs font-semibold hover:opacity-90 transition flex items-center gap-1.5">
+          <i data-lucide="log-in" class="w-3.5 h-3.5"></i>
+          <span>Đăng nhập Admin</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Status Banner -->
+    <div id="banner" class="hidden mb-4 px-4 py-3 rounded-xl text-sm font-medium border"></div>
+
+    <!-- Search & Filter -->
+    <div class="theme-card rounded-2xl border p-4 mb-6 shadow-sm space-y-3">
+      <div class="relative">
+        <i data-lucide="search" class="w-4 h-4 theme-muted absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+        <input id="searchInput" type="text" oninput="renderDocuments()" placeholder="Tìm tên tài liệu, mô tả, môn học..."
+          class="theme-input w-full pl-10 pr-4 py-2.5 rounded-xl border text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <div id="subjectFilters" class="flex flex-wrap gap-2 flex-1"></div>
+        <button id="btnManageSubjects" type="button" onclick="openSubjectsModal()"
+          class="hidden px-3 py-1.5 rounded-full border border-dashed theme-border text-xs font-semibold theme-muted hover:opacity-100 hover:theme-subtle transition flex items-center gap-1 shrink-0"
+          title="Chỉ Admin mới có thể thêm hoặc xóa chủ đề">
+          <i data-lucide="plus-circle" class="w-3.5 h-3.5"></i>
+          <span>Thêm/Xóa chủ đề</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Document List -->
+    <div id="documentList" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+  </div>
+
+  <!-- ==================== MODAL: ADMIN AUTH ==================== -->
+  <div id="authModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="theme-card border rounded-2xl shadow-xl max-w-sm w-full overflow-hidden">
+      <div class="px-6 py-4 border-b theme-border flex items-center justify-between">
+        <h2 class="text-base font-bold">Đăng nhập Admin 9A8</h2>
+        <button type="button" onclick="closeAuthModal()" class="theme-muted hover:opacity-75 p-1">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <form onsubmit="submitAuth(event)" class="p-6 space-y-4">
+        <div id="authError" class="hidden px-3 py-2 rounded-lg bg-red-50 border border-red-200 text-red-700 text-xs font-medium"></div>
+        <div>
+          <label class="block text-xs font-semibold mb-1">Email</label>
+          <input id="authEmail" type="email" required
+            class="theme-input w-full px-3.5 py-2.5 rounded-xl border text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold mb-1">Mật khẩu</label>
+          <input id="authPassword" type="password" required
+            class="theme-input w-full px-3.5 py-2.5 rounded-xl border text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeAuthModal()" class="px-4 py-2 rounded-xl border theme-border text-sm font-semibold">Hủy</button>
+          <button id="btnSubmitAuth" type="submit" class="px-4 py-2 rounded-xl theme-btn-accent text-sm font-semibold">Đăng nhập</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: MANAGE SUBJECTS ==================== -->
+  <div id="subjectsModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="theme-card border rounded-2xl shadow-xl max-w-md w-full max-h-[85vh] flex flex-col overflow-hidden">
+      <div class="px-6 py-4 border-b theme-border flex items-center justify-between shrink-0">
+        <h2 class="text-base font-bold">Quản lý chủ đề / môn học (Admin)</h2>
+        <button type="button" onclick="closeSubjectsModal()" class="theme-muted hover:opacity-75 p-1">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="p-6 space-y-4 overflow-y-auto">
+        <form onsubmit="addSubject(event)" class="flex items-center gap-2">
+          <input id="newSubjectInput" type="text" required maxlength="30" placeholder="VD: Tin học 9, Lịch sử..."
+            class="theme-input flex-1 px-3.5 py-2 rounded-xl border text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          <button id="btnAddSubject" type="submit" class="px-4 py-2 rounded-xl theme-btn-accent text-sm font-semibold shrink-0 flex items-center gap-1">
+            <i data-lucide="plus" class="w-4 h-4"></i>
+            <span>Thêm</span>
+          </button>
+        </form>
+
+        <div id="subjectsError" class="hidden px-3 py-2 rounded-lg bg-red-50 border border-red-200 text-red-700 text-xs font-medium"></div>
+
+        <div>
+          <p class="text-xs theme-muted mb-2">Danh sách chủ đề đồng bộ trên Supabase (bấm thùng rác để xóa):</p>
+          <div id="manageSubjectsList" class="space-y-1.5"></div>
+        </div>
+
+        <div class="pt-2 border-t theme-border flex items-center justify-between">
+          <button type="button" onclick="resetDefaultSubjects()" class="text-xs theme-muted hover:underline">
+            Khôi phục mặc định
+          </button>
+          <button type="button" onclick="closeSubjectsModal()" class="px-4 py-2 rounded-xl border theme-border text-sm font-semibold">
+            Đóng
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: EDIT DOCUMENT ==================== -->
+  <div id="editModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="theme-card border rounded-2xl shadow-xl max-w-lg w-full max-h-[90vh] flex flex-col overflow-hidden">
+      <div class="px-6 py-4 border-b theme-border flex items-center justify-between shrink-0">
+        <h2 class="text-base font-bold">Chỉnh sửa tài liệu</h2>
+        <button type="button" onclick="closeEditModal()" class="theme-muted hover:opacity-75 p-1">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form id="editForm" onsubmit="submitEdit(event)" class="p-6 space-y-4 overflow-y-auto">
+        <input id="editDocId" type="hidden" />
+        <div id="editError" class="hidden px-3 py-2.5 rounded-lg bg-red-50 border border-red-200 text-red-700 text-xs font-medium"></div>
+
+        <div>
+          <label class="block text-xs font-semibold mb-1">Tiêu đề tài liệu <span class="text-red-500">*</span></label>
+          <input id="editTitle" type="text" required
+            class="theme-input w-full px-3.5 py-2.5 rounded-xl border text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold mb-1">Môn học <span class="text-red-500">*</span></label>
+            <select id="editSubject" required
+              class="theme-input w-full px-3.5 py-2.5 rounded-xl border text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"></select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold mb-1">Mô tả ngắn</label>
+            <input id="editDesc" type="text" placeholder="VD: Có đáp án chi tiết"
+              class="theme-input w-full px-3.5 py-2.5 rounded-xl border text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+        </div>
+
+        <div id="editHtmlGroup" class="hidden space-y-2">
+          <label class="block text-xs font-semibold">Mã nguồn HTML</label>
+          <textarea id="editHtmlCode" rows="8"
+            class="theme-input w-full px-3.5 py-2.5 rounded-xl border text-xs font-mono focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+        </div>
+
+        <div class="pt-2 flex items-center justify-end gap-2">
+          <button type="button" onclick="closeEditModal()"
+            class="px-4 py-2.5 rounded-xl border theme-border text-sm font-semibold hover:opacity-80 transition">Hủy</button>
+          <button id="btnSubmitEdit" type="submit"
+            class="px-5 py-2.5 rounded-xl theme-btn-accent text-sm font-semibold transition flex items-center gap-2">
+            <span>Lưu thay đổi</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: START EXAM (ENTER NAME) ==================== -->
+  <div id="startExamModal" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="theme-card border rounded-2xl shadow-xl max-w-md w-full overflow-hidden">
+      <div class="px-6 py-4 border-b theme-border flex items-center justify-between">
+        <div>
+          <h2 class="text-base font-bold">Bắt đầu làm bài</h2>
+          <p id="startExamDocTitle" class="text-xs theme-muted truncate max-w-xs"></p>
+        </div>
+        <button type="button" onclick="closeStartExamModal()" class="theme-muted hover:opacity-75 p-1">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form onsubmit="confirmStartExam(event)" class="p-6 space-y-4">
+        <div id="startExamError" class="hidden px-3 py-2 rounded-lg bg-red-50 border border-red-200 text-red-700 text-xs font-medium"></div>
+
+        <div>
+          <label class="block text-xs font-semibold mb-1">Họ và tên học sinh <span class="text-red-500">*</span></label>
+          <input id="examStudentName" type="text" required maxlength="60" placeholder="VD: Nguyễn Minh Anh - 9A8"
+            class="theme-input w-full px-3.5 py-2.5 rounded-xl border text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          <p class="text-[11px] theme-muted mt-1">Tên này sẽ dùng để ghi nhận kết quả lên Bảng xếp hạng của đề này.</p>
+        </div>
+
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeStartExamModal()" class="px-4 py-2 rounded-xl border theme-border text-sm font-semibold">Hủy</button>
+          <button type="submit" class="px-5 py-2 rounded-xl theme-btn-accent text-sm font-semibold flex items-center gap-1.5">
+            <i data-lucide="play" class="w-4 h-4"></i>
+            <span>Vào làm bài</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: QUIZ / EXAM RUNNER ==================== -->
+  <div id="examModal" class="hidden fixed inset-0 z-50 bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-0 sm:p-4">
+    <div class="theme-card border-0 sm:border sm:rounded-2xl shadow-2xl w-full max-w-4xl h-[100dvh] sm:h-[86vh] flex flex-col overflow-hidden">
+      <div class="px-3 sm:px-5 py-2 sm:py-3 border-b theme-border flex flex-wrap items-center justify-between gap-2 shrink-0">
+        <div class="min-w-0 flex-1">
+          <h3 id="examTitle" class="text-xs sm:text-sm font-bold truncate">Đang làm bài</h3>
+          <p class="text-[11px] sm:text-xs theme-muted truncate">
+            Thí sinh: <strong id="examStudentLabel" class="theme-link"></strong> • <strong id="examTimerLabel">00:00</strong>
+          </p>
+        </div>
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <button type="button" onclick="openSubmitScoreModal()"
+            class="px-2.5 sm:px-3.5 py-1.5 rounded-xl theme-btn-accent text-[11px] sm:text-xs font-semibold flex items-center gap-1">
+            <i data-lucide="send" class="w-3.5 h-3.5"></i>
+            <span>Nộp & Ghi BXH</span>
+          </button>
+          <button type="button" onclick="closeExamModal()" class="theme-muted hover:opacity-75 p-1.5" title="Thoát bài làm">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+      <iframe id="examFrame" class="w-full flex-1 bg-white"></iframe>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: SUBMIT SCORE TO LEADERBOARD ==================== -->
+  <div id="submitScoreModal" class="hidden fixed inset-0 z-[60] bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="theme-card border rounded-2xl shadow-xl max-w-md w-full overflow-hidden">
+      <div class="px-6 py-4 border-b theme-border flex items-center justify-between">
+        <h2 class="text-base font-bold">Nộp bài & Cập nhật BXH</h2>
+        <button type="button" onclick="closeSubmitScoreModal()" class="theme-muted hover:opacity-75 p-1">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form onsubmit="submitLeaderboardScore(event)" class="p-6 space-y-4">
+        <div id="submitScoreError" class="hidden px-3 py-2 rounded-lg bg-red-50 border border-red-200 text-red-700 text-xs font-medium"></div>
+
+        <div class="px-3.5 py-2.5 rounded-xl theme-subtle border theme-border text-xs space-y-1">
+          <div>Đề: <strong id="submitDocTitle"></strong></div>
+          <div>Thí sinh: <strong id="submitStudentName"></strong></div>
+          <div>Thời gian làm bài: <strong id="submitDurationLabel">0s</strong></div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold mb-1">Điểm đạt được (khóa)</label>
+            <input id="submitScoreInput" type="number" step="0.25" min="0" readonly placeholder="Chờ đề chấm điểm..."
+              class="theme-input w-full px-3.5 py-2.5 rounded-xl border text-sm opacity-80 cursor-not-allowed focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold mb-1">Thang điểm (khóa)</label>
+            <input id="submitMaxScoreInput" type="number" step="0.5" min="1" value="10" readonly
+              class="theme-input w-full px-3.5 py-2.5 rounded-xl border text-sm opacity-80 cursor-not-allowed focus:outline-none" />
+          </div>
+        </div>
+
+        <p class="text-[11px] theme-muted">
+          Điểm được khóa chống sửa tay và chỉ ghi nhận tự động khi đề HTML gửi <code>EXAM_RESULT</code> sau khi nộp bài.
+        </p>
+
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeSubmitScoreModal()" class="px-4 py-2 rounded-xl border theme-border text-sm font-semibold">Làm tiếp</button>
+          <button id="btnConfirmSubmitScore" type="submit" class="px-5 py-2 rounded-xl theme-btn-accent text-sm font-semibold">
+            Xác nhận nộp bài
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: EXAM COMPLETED ==================== -->
+  <div id="resultModal" class="hidden fixed inset-0 z-[70] bg-slate-900/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="theme-card border rounded-2xl shadow-2xl max-w-md w-full overflow-hidden text-center">
+      <div class="px-6 pt-8 pb-6 space-y-5">
+        <div class="w-16 h-16 mx-auto rounded-full bg-emerald-500/15 text-emerald-400 flex items-center justify-center">
+          <i data-lucide="check-circle-2" class="w-9 h-9"></i>
+        </div>
+
+        <div class="space-y-1">
+          <h2 class="text-xl font-bold">Hoàn thành bài làm!</h2>
+          <p id="resultDocTitle" class="text-xs theme-muted truncate"></p>
+          <p class="text-xs theme-muted">Thí sinh: <strong id="resultStudentName" class="theme-link"></strong></p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3 text-left">
+          <div class="p-4 rounded-2xl theme-subtle border theme-border text-center">
+            <div class="text-[11px] theme-muted font-medium mb-1">Số điểm</div>
+            <div id="resultScoreText" class="text-2xl font-extrabold text-emerald-400">0/10</div>
+          </div>
+          <div class="p-4 rounded-2xl theme-subtle border theme-border text-center">
+            <div class="text-[11px] theme-muted font-medium mb-1">Thời gian</div>
+            <div id="resultDurationText" class="text-2xl font-extrabold">00:00</div>
+          </div>
+        </div>
+
+        <p id="resultSaveStatus" class="text-xs theme-muted"></p>
+
+        <div class="flex items-center justify-center gap-2 pt-2">
+          <button type="button" onclick="closeResultModal()" class="px-4 py-2.5 rounded-xl border theme-border text-sm font-semibold hover:opacity-85 transition">
+            Đóng
+          </button>
+          <button type="button" onclick="viewLeaderboardFromResult()" class="px-5 py-2.5 rounded-xl theme-btn-accent text-sm font-semibold flex items-center gap-1.5">
+            <i data-lucide="trophy" class="w-4 h-4"></i>
+            <span>Xem BXH</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: LEADERBOARD ==================== -->
+  <div id="leaderboardModal" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="theme-card border rounded-2xl shadow-2xl max-w-2xl w-full max-h-[85vh] flex flex-col overflow-hidden">
+      <div class="px-6 py-4 border-b theme-border flex items-center justify-between shrink-0">
+        <div>
+          <h2 class="text-base font-bold flex items-center gap-2">
+            <i data-lucide="trophy" class="w-4 h-4 text-amber-400"></i>
+            <span>Bảng xếp hạng tài liệu</span>
+          </h2>
+          <p id="leaderboardDocTitle" class="text-xs theme-muted truncate max-w-md"></p>
+        </div>
+        <button type="button" onclick="closeLeaderboardModal()" class="theme-muted hover:opacity-75 p-1">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="p-6 overflow-y-auto space-y-3">
+        <div id="leaderboardNotice" class="hidden px-3.5 py-2.5 rounded-xl theme-subtle border theme-border text-xs theme-muted"></div>
+        <div id="leaderboardBody" class="space-y-2">
+          <div class="text-center theme-muted text-sm py-8">Đang tải bảng xếp hạng...</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: PREVIEW HTML ==================== -->
+  <div id="previewModal" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="theme-card border rounded-2xl shadow-2xl w-full max-w-4xl h-[80vh] flex flex-col overflow-hidden">
+      <div class="px-5 py-3 border-b theme-border flex items-center justify-between">
+        <h3 id="previewTitle" class="text-sm font-bold truncate">Xem trước tài liệu</h3>
+        <button onclick="closePreview()" class="theme-muted hover:opacity-75 p-1">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <iframe id="previewFrame" class="w-full flex-1 bg-white"></iframe>
+    </div>
+  </div>
+
+  <script>
+    // Cấu hình Supabase (Đã cắt phần /rest/v1/ ở cuối URL để SDK hoạt động chuẩn)
+    const SUPABASE_URL = 'https://ttxwyphdmrcqlmverklp.supabase.co';
+    const SUPABASE_ANON_KEY = 'sb_publishable_r3GObsWRedlosyLNfzJeLg_OI2xX1T9';
+    const BUCKET_NAME = 'documents';
+    const LEADERBOARD_TABLE = 'leaderboard_entries';
+    const SUBJECTS_TABLE = 'subjects';
+
+    const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    const DEFAULT_SUBJECT_ITEMS = [
+      { name: 'Toán 9', sort_order: 1 },
+      { name: 'KHTN 9', sort_order: 2 },
+      { name: 'Ngữ văn 9', sort_order: 3 },
+      { name: 'Vật lí Ôn HSG', sort_order: 4 },
+      { name: 'Tiếng Anh', sort_order: 5 },
+      { name: 'Công nghệ', sort_order: 6 },
+      { name: 'Mĩ thuật', sort_order: 7 },
+      { name: 'GDCD', sort_order: 8 },
+      { name: 'GDĐP', sort_order: 9 },
+      { name: 'Khác', sort_order: 999 }
+    ];
+
+    const THEME_LABELS = {
+      light: 'Chủ đề: Sáng',
+      dark: 'Chủ đề: Đen',
+      noel: 'Chủ đề: Noel',
+      tet: 'Chủ đề: Tết',
+      ocean: 'Chủ đề: Đại dương',
+      sunset: 'Chủ đề: Hoàng hôn'
+    };
+
+    let SUBJECTS = ['Tất cả', ...DEFAULT_SUBJECT_ITEMS.map(x => x.name)];
+    let subjectsFromSupabase = false;
+    let activeSubject = 'Tất cả';
+    let allDocuments = [];
+    let currentUser = null;
+    let isAdmin = false;
+
+    // Trạng thái phiên làm bài hiện tại
+    let pendingExamDoc = null;
+    let activeExamSession = null;
+    let lastReceivedScore = null; // { score, maxScore } chỉ nhận từ postMessage EXAM_RESULT
+    let examTimerInterval = null;
+    let currentLeaderboardDocId = null;
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    function jsQuote(str) {
+      return JSON.stringify(String(str ?? ''));
+    }
+
+    function formatBytes(bytes) {
+      if (bytes < 1024) return bytes + ' B';
+      if (bytes < 1048576) return (bytes / 1024).toFixed(1) + ' KB';
+      return (bytes / 1048576).toFixed(1) + ' MB';
+    }
+
+    function formatDuration(sec) {
+      const s = Math.max(0, Math.floor(sec || 0));
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
+    }
+
+    function toggleThemeMenu() {
+      document.getElementById('themeMenu').classList.toggle('hidden');
+    }
+
+    function setTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      localStorage.setItem('repo9a8_theme', theme);
+      const label = document.getElementById('currentThemeLabel');
+      if (label) label.textContent = THEME_LABELS[theme] || 'Chủ đề: Đen';
+      const menu = document.getElementById('themeMenu');
+      if (menu) menu.classList.add('hidden');
+    }
+
+    document.addEventListener('click', (e) => {
+      const btn = document.getElementById('btnThemeToggle');
+      const menu = document.getElementById('themeMenu');
+      if (btn && menu && !btn.contains(e.target) && !menu.contains(e.target)) {
+        menu.classList.add('hidden');
+      }
+    });
+
+    function showBanner(msg, type = 'success') {
+      const el = document.getElementById('banner');
+      el.textContent = msg;
+      el.className = 'mb-4 px-4 py-3 rounded-xl text-sm font-medium border ' + (
+        type === 'error'
+          ? 'bg-red-50 border-red-200 text-red-700'
+          : 'bg-emerald-50 border-emerald-200 text-emerald-700'
+      );
+      el.classList.remove('hidden');
+      setTimeout(() => el.classList.add('hidden'), 3500);
+    }
+
+    // ---- Auth Admin ----
+    function openAuthModal() {
+      if (currentUser) {
+        signOutAdmin();
+        return;
+      }
+      document.getElementById('authError').classList.add('hidden');
+      document.getElementById('authModal').classList.remove('hidden');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function closeAuthModal() {
+      document.getElementById('authModal').classList.add('hidden');
+    }
+
+    async function checkAdminRole(user) {
+      currentUser = user || null;
+      isAdmin = false;
+      if (currentUser) {
+        const { data } = await supabaseClient
+          .from('admins')
+          .select('user_id')
+          .eq('user_id', currentUser.id)
+          .maybeSingle();
+        isAdmin = !!data;
+      }
+      updateAuthUI();
+      renderDocuments();
+      if (currentLeaderboardDocId) {
+        openLeaderboardModal(currentLeaderboardDocId);
+      }
+    }
+
+    function updateAuthUI() {
+      const badge = document.getElementById('adminBadge');
+      const btn = document.getElementById('btnAuth');
+      const btnManageSubjects = document.getElementById('btnManageSubjects');
+
+      if (btnManageSubjects) {
+        btnManageSubjects.classList.toggle('hidden', !isAdmin);
+      }
+      if (!isAdmin) {
+        closeSubjectsModal();
+      }
+
+      if (currentUser) {
+        badge.textContent = isAdmin ? 'Admin' : currentUser.email;
+        badge.classList.remove('hidden');
+        btn.innerHTML = '<i data-lucide="log-out" class="w-3.5 h-3.5"></i><span>Đăng xuất</span>';
+      } else {
+        badge.classList.add('hidden');
+        btn.innerHTML = '<i data-lucide="log-in" class="w-3.5 h-3.5"></i><span>Đăng nhập Admin</span>';
+      }
+      if (window.lucide) lucide.createIcons();
+    }
+
+    async function submitAuth(e) {
+      e.preventDefault();
+      const errEl = document.getElementById('authError');
+      errEl.classList.add('hidden');
+      const email = document.getElementById('authEmail').value.trim();
+      const password = document.getElementById('authPassword').value;
+
+      const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
+      if (error) {
+        errEl.textContent = error.message;
+        errEl.classList.remove('hidden');
+        return;
+      }
+      closeAuthModal();
+      await checkAdminRole(data.user);
+      showBanner('Đã đăng nhập!', 'success');
+    }
+
+    async function signOutAdmin() {
+      await supabaseClient.auth.signOut();
+      await checkAdminRole(null);
+      showBanner('Đã đăng xuất.', 'success');
+    }
+
+    // ---- Quản lý chủ đề / môn học (đồng bộ Supabase, chỉ Admin) ----
+    async function loadSubjects() {
+      try {
+        const { data, error } = await supabaseClient
+          .from(SUBJECTS_TABLE)
+          .select('name, sort_order')
+          .order('sort_order', { ascending: true })
+          .order('name', { ascending: true });
+
+        if (!error && Array.isArray(data) && data.length > 0) {
+          subjectsFromSupabase = true;
+          const names = data.map(r => r.name).filter(n => n && n !== 'Tất cả');
+          if (!names.includes('Khác')) names.push('Khác');
+          SUBJECTS = ['Tất cả', ...new Set(names)];
+          if (!SUBJECTS.includes(activeSubject)) activeSubject = 'Tất cả';
+          return;
+        }
+      } catch (e) {}
+
+      subjectsFromSupabase = false;
+      SUBJECTS = ['Tất cả', ...DEFAULT_SUBJECT_ITEMS.map(x => x.name)];
+    }
+
+    function openSubjectsModal() {
+      if (!isAdmin) return openAuthModal();
+      document.getElementById('subjectsError').classList.add('hidden');
+      document.getElementById('newSubjectInput').value = '';
+      renderManageSubjectsList();
+      document.getElementById('subjectsModal').classList.remove('hidden');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function closeSubjectsModal() {
+      document.getElementById('subjectsModal').classList.add('hidden');
+    }
+
+    function renderManageSubjectsList() {
+      const wrap = document.getElementById('manageSubjectsList');
+      const items = SUBJECTS.filter(s => s !== 'Tất cả');
+      wrap.innerHTML = items.map(s => {
+        const safe = escapeHtml(s);
+        const isProtected = s === 'Khác';
+        return `
+          <div class="flex items-center justify-between px-3 py-2 rounded-xl theme-subtle border theme-border text-sm">
+            <span class="font-medium">${safe}</span>
+            ${isProtected
+              ? `<span class="text-xs theme-muted">Mặc định</span>`
+              : `<button type="button" onclick='removeSubject(${jsQuote(s)})' class="p-1.5 rounded-lg text-red-400 hover:bg-red-500/15 hover:text-red-500 transition" title="Xóa chủ đề">
+                  <i data-lucide="trash-2" class="w-4 h-4"></i>
+                </button>`
+            }
+          </div>
+        `;
+      }).join('');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    async function addSubject(e) {
+      e.preventDefault();
+      if (!isAdmin) return openAuthModal();
+      const input = document.getElementById('newSubjectInput');
+      const errEl = document.getElementById('subjectsError');
+      const btn = document.getElementById('btnAddSubject');
+      errEl.classList.add('hidden');
+
+      const name = input.value.trim();
+      if (!name) return;
+      if (SUBJECTS.some(s => s.toLowerCase() === name.toLowerCase())) {
+        errEl.textContent = 'Chủ đề này đã tồn tại rồi!';
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      btn.disabled = true;
+      const { error } = await supabaseClient
+        .from(SUBJECTS_TABLE)
+        .insert([{ name, sort_order: 50 }]);
+      btn.disabled = false;
+
+      if (error) {
+        errEl.textContent = 'Lỗi thêm chủ đề (hãy kiểm tra bảng subjects trên Supabase): ' + error.message;
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      input.value = '';
+      await loadSubjects();
+      renderManageSubjectsList();
+      renderFilters();
+      renderEditSubjectOptions();
+      showBanner(`Đã thêm chủ đề "${name}" cho toàn bộ lớp!`);
+    }
+
+    async function removeSubject(name) {
+      if (!isAdmin) return openAuthModal();
+      if (name === 'Tất cả' || name === 'Khác') return;
+
+      const { error } = await supabaseClient
+        .from(SUBJECTS_TABLE)
+        .delete()
+        .eq('name', name);
+
+      if (error) {
+        const errEl = document.getElementById('subjectsError');
+        errEl.textContent = 'Lỗi xóa chủ đề: ' + error.message;
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      if (activeSubject === name) activeSubject = 'Tất cả';
+      await loadSubjects();
+      renderManageSubjectsList();
+      renderFilters();
+      renderEditSubjectOptions();
+      renderDocuments();
+      showBanner(`Đã xóa chủ đề "${name}" cho toàn bộ lớp.`);
+    }
+
+    async function resetDefaultSubjects() {
+      if (!isAdmin) return openAuthModal();
+      if (!confirm('Khôi phục danh sách chủ đề mặc định trên Supabase?')) return;
+
+      const { error } = await supabaseClient
+        .from(SUBJECTS_TABLE)
+        .upsert(DEFAULT_SUBJECT_ITEMS, { onConflict: 'name' });
+
+      if (error) {
+        const errEl = document.getElementById('subjectsError');
+        errEl.textContent = 'Lỗi khôi phục: ' + error.message;
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      activeSubject = 'Tất cả';
+      await loadSubjects();
+      renderManageSubjectsList();
+      renderFilters();
+      renderEditSubjectOptions();
+      renderDocuments();
+      showBanner('Đã khôi phục danh sách chủ đề mặc định.');
+    }
+
+    function renderFilters() {
+      const wrap = document.getElementById('subjectFilters');
+      wrap.innerHTML = SUBJECTS.map(s => {
+        const active = s === activeSubject;
+        return `<button onclick='selectSubject(${jsQuote(s)})' class="px-3 py-1.5 rounded-full text-xs font-semibold transition border ${
+          active ? 'theme-btn-accent border-transparent' : 'theme-card hover:opacity-85'
+        }">${escapeHtml(s)}</button>`;
+      }).join('');
+    }
+
+    function selectSubject(s) {
+      activeSubject = s;
+      renderFilters();
+      renderDocuments();
+    }
+
+    function renderEditSubjectOptions() {
+      const select = document.getElementById('editSubject');
+      if (!select) return;
+      select.innerHTML = SUBJECTS.filter(s => s !== 'Tất cả')
+        .map(s => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join('');
+    }
+
+    async function loadDocuments() {
+      const list = document.getElementById('documentList');
+      list.innerHTML = `<div class="col-span-full theme-card border rounded-2xl p-8 text-center theme-muted text-sm">Đang tải tài liệu từ Supabase...</div>`;
+
+      const { data, error } = await supabaseClient
+        .from('documents')
+        .select('*')
+        .order('created_at', { ascending: false });
+
+      if (error) {
+        list.innerHTML = `<div class="col-span-full bg-red-50 border border-red-200 text-red-700 rounded-2xl p-6 text-sm">Lỗi tải tài liệu: ${escapeHtml(error.message)}</div>`;
+        return;
+      }
+      allDocuments = data || [];
+      renderDocuments();
+    }
+
+    function getFileUrl(doc) {
+      if (doc.file_url) return doc.file_url;
+      if (doc.file_path) {
+        const { data } = supabaseClient.storage.from(BUCKET_NAME).getPublicUrl(doc.file_path);
+        return data?.publicUrl || '';
+      }
+      return '';
+    }
+
+    function renderDocuments() {
+      const list = document.getElementById('documentList');
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+
+      const filtered = allDocuments.filter(doc => {
+        const matchSubj = activeSubject === 'Tất cả' || doc.subject === activeSubject;
+        const matchQ = !q ||
+          (doc.title || '').toLowerCase().includes(q) ||
+          (doc.description || '').toLowerCase().includes(q) ||
+          (doc.subject || '').toLowerCase().includes(q);
+        return matchSubj && matchQ;
+      });
+
+      if (!filtered.length) {
+        list.innerHTML = `<div class="col-span-full theme-card border border-dashed rounded-2xl p-10 text-center theme-muted text-sm">Không tìm thấy tài liệu nào.</div>`;
+        return;
+      }
+
+      list.innerHTML = filtered.map(doc => {
+        const isHtmlCode = doc.type === 'html_code' || !!doc.html_content;
+        const fileUrl = getFileUrl(doc);
+        const adminActions = isAdmin
+          ? `<div class="flex items-center gap-1">
+              <button onclick="openEditModal('${escapeHtml(doc.id)}')" class="p-2 rounded-lg theme-muted hover:opacity-80 theme-subtle transition" title="Chỉnh sửa tiêu đề & nội dung">
+                <i data-lucide="pencil" class="w-4 h-4"></i>
+              </button>
+              <button onclick='deleteDocument(${jsQuote(doc.id)}, ${jsQuote(doc.file_path || '')})' class="p-2 rounded-lg text-red-400 hover:bg-red-500/15 hover:text-red-500 transition" title="Xóa tài liệu">
+                <i data-lucide="trash-2" class="w-4 h-4"></i>
+              </button>
+            </div>`
+          : '';
+
+        return `
+          <article class="theme-card rounded-2xl border p-5 shadow-sm hover:shadow-md transition flex flex-col justify-between gap-4">
+            <div>
+              <div class="flex items-start justify-between gap-2 mb-2">
+                <span class="px-2.5 py-1 rounded-full theme-badge text-xs font-semibold">${escapeHtml(doc.subject || 'Khác')}</span>
+                ${adminActions}
+              </div>
+              <h3 class="text-base font-bold mb-1">${escapeHtml(doc.title)}</h3>
+              <p class="text-xs theme-muted">${escapeHtml(doc.description || 'Chưa có mô tả ngắn.')}</p>
+            </div>
+
+            <div class="pt-3 border-t theme-border flex flex-wrap items-center justify-between gap-2 text-xs">
+              <div class="flex items-center gap-3">
+                <button onclick="openStartExamModal('${escapeHtml(doc.id)}')" class="px-3 py-1.5 rounded-lg theme-btn-accent font-semibold flex items-center gap-1">
+                  <i data-lucide="play" class="w-3.5 h-3.5"></i>
+                  <span>Bắt đầu làm bài</span>
+                </button>
+                <button onclick="openLeaderboardModal('${escapeHtml(doc.id)}')" class="px-2.5 py-1.5 rounded-lg border theme-border theme-subtle font-semibold flex items-center gap-1 hover:opacity-90">
+                  <i data-lucide="trophy" class="w-3.5 h-3.5 text-amber-400"></i>
+                  <span>BXH</span>
+                </button>
+              </div>
+
+              ${isHtmlCode
+                ? `<button onclick="previewDoc('${escapeHtml(doc.id)}')" class="theme-link hover:underline font-semibold">Xem trước</button>`
+                : (fileUrl ? `<a href="${escapeHtml(fileUrl)}" target="_blank" rel="noopener" class="theme-link hover:underline font-semibold">Mở tệp</a>` : '')
+              }
+            </div>
+          </article>
+        `;
+      }).join('');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // ---- Làm bài & Bảng xếp hạng từng tài liệu ----
+    function openStartExamModal(docId) {
+      const doc = allDocuments.find(d => String(d.id) === String(docId));
+      if (!doc) return;
+      pendingExamDoc = doc;
+
+      document.getElementById('startExamDocTitle').textContent = doc.title;
+      document.getElementById('startExamError').classList.add('hidden');
+      const savedName = localStorage.getItem('repo9a8_student_name') || '';
+      document.getElementById('examStudentName').value = savedName;
+      document.getElementById('startExamModal').classList.remove('hidden');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function closeStartExamModal() {
+      document.getElementById('startExamModal').classList.add('hidden');
+      pendingExamDoc = null;
+    }
+
+    
+    // Tự động chèn CSS sửa lỗi thanh thời gian / nút bị che trên điện thoại và ẩn ô thời gian + nút Bắt đầu làm bài thừa trong đề HTML
+    function injectMobileFriendlyStyles(rawHtml) {
+      const nl = String.fromCharCode(10);
+      const mobileFix = [
+        '<style id="repo9a8-mobile-fix">',
+        '  .timer-box, .timer, #timer, [data-repo9a8-hidden="1"] { display: none !important; }',
+        '  @media (max-width: 768px) {',
+        '    header, nav, .sticky, .sticky-header, .controls, .controls-bar,',
+        '    .toolbar, .top-bar, .timer-bar, .action-bar, .quiz-header, .exam-header,',
+        '    [style*="position: sticky"], [style*="position:sticky"],',
+        '    [style*="position: fixed"], [style*="position:fixed"] {',
+        '      position: static !important;',
+        '      top: auto !important;',
+        '      bottom: auto !important;',
+        '      left: auto !important;',
+        '      right: auto !important;',
+        '      width: 100% !important;',
+        '      max-width: 100% !important;',
+        '      box-sizing: border-box !important;',
+        '      z-index: auto !important;',
+        '    }',
+        '    body {',
+        '      padding-top: 8px !important;',
+        '      padding-bottom: 16px !important;',
+        '      overflow-x: hidden !important;',
+        '    }',
+        '    button, .btn {',
+        '      max-width: 100% !important;',
+        '      white-space: normal !important;',
+        '    }',
+        '  }',
+        '</style>',
+        '<' + 'script id="repo9a8-hide-redundant-controls">',
+        '  (function() {',
+        '    function hideRedundant() {',
+        '      document.querySelectorAll("button, .btn, div, span, p").forEach(function(el) {',
+        '        if (el.closest("#repo9a8-mobile-fix")) return;',
+        '        var txt = (el.textContent || "").replace(/\s+/g, " ").trim();',
+        '        var isLeafOrBox = el.children.length <= 1;',
+        '        if (el.tagName === "BUTTON" && /^bắt đầu làm bài$/i.test(txt)) {',
+        '          el.setAttribute("data-repo9a8-hidden", "1");',
+        '          el.style.display = "none";',
+        '        } else if (isLeafOrBox && /^thời gian\s*:\s*\d{1,2}:\d{2}/i.test(txt) && txt.length < 30) {',
+        '          el.setAttribute("data-repo9a8-hidden", "1");',
+        '          el.style.display = "none";',
+        '        }',
+        '      });',
+        '    }',
+        '    if (document.readyState === "loading") {',
+        '      document.addEventListener("DOMContentLoaded", hideRedundant);',
+        '    } else { hideRedundant(); }',
+        '    setTimeout(hideRedundant, 150);',
+        '  })();',
+        '<' + '/script>'
+      ].join(nl);
+      const str = String(rawHtml || '');
+      if (/<\/body>/i.test(str)) {
+        return str.replace(/<\/body>/i, mobileFix + nl + '</body>');
+      }
+      if (/<\/head>/i.test(str)) {
+        return str.replace(/<\/head>/i, mobileFix + nl + '</head>');
+      }
+      return str + nl + mobileFix;
+    }
+
+    function confirmStartExam(e) {
+      e.preventDefault();
+      if (!pendingExamDoc) return;
+      const errEl = document.getElementById('startExamError');
+      const name = document.getElementById('examStudentName').value.trim();
+      if (!name) {
+        errEl.textContent = 'Vui lòng nhập họ và tên trước khi bắt đầu làm bài.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      localStorage.setItem('repo9a8_student_name', name);
+      const doc = pendingExamDoc;
+      closeStartExamModal();
+
+      lastReceivedScore = null;
+      activeExamSession = {
+        doc,
+        studentName: name,
+        startedAt: Date.now(),
+        durationSec: 0
+      };
+
+      document.getElementById('examTitle').textContent = doc.title;
+      document.getElementById('examStudentLabel').textContent = name;
+      document.getElementById('examTimerLabel').textContent = '00:00';
+
+      const frame = document.getElementById('examFrame');
+      const fileUrl = getFileUrl(doc);
+      if (doc.html_content) {
+        frame.removeAttribute('src');
+        frame.srcdoc = injectMobileFriendlyStyles(doc.html_content);
+      } else if (fileUrl) {
+        frame.removeAttribute('srcdoc');
+        frame.src = fileUrl;
+      } else {
+        frame.removeAttribute('src');
+        frame.srcdoc = '<p style="font-family:sans-serif;padding:24px;">Tài liệu này chưa có nội dung nhúng. Bạn vẫn có thể làm bài và bấm Nộp bài & Ghi BXH.</p>';
+      }
+
+      clearInterval(examTimerInterval);
+      examTimerInterval = setInterval(() => {
+        if (!activeExamSession) return;
+        activeExamSession.durationSec = Math.floor((Date.now() - activeExamSession.startedAt) / 1000);
+        document.getElementById('examTimerLabel').textContent = formatDuration(activeExamSession.durationSec);
+      }, 1000);
+
+      document.getElementById('examModal').classList.remove('hidden');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function closeExamModal() {
+      clearInterval(examTimerInterval);
+      examTimerInterval = null;
+      document.getElementById('examModal').classList.add('hidden');
+      document.getElementById('examFrame').srcdoc = '';
+      document.getElementById('examFrame').removeAttribute('src');
+      activeExamSession = null;
+    }
+
+    function openSubmitScoreModal(prefillScore = null, prefillMax = null) {
+      if (!activeExamSession) return;
+      activeExamSession.durationSec = Math.floor((Date.now() - activeExamSession.startedAt) / 1000);
+
+      if (prefillScore !== null) {
+        lastReceivedScore = {
+          score: Number(prefillScore),
+          maxScore: prefillMax !== null ? Number(prefillMax) : 10
+        };
+      }
+
+      const errEl = document.getElementById('submitScoreError');
+      const btnConfirm = document.getElementById('btnConfirmSubmitScore');
+      document.getElementById('submitDocTitle').textContent = activeExamSession.doc.title;
+      document.getElementById('submitStudentName').textContent = activeExamSession.studentName;
+      document.getElementById('submitDurationLabel').textContent = formatDuration(activeExamSession.durationSec);
+
+      if (lastReceivedScore) {
+        document.getElementById('submitScoreInput').value = lastReceivedScore.score;
+        document.getElementById('submitMaxScoreInput').value = lastReceivedScore.maxScore;
+        errEl.classList.add('hidden');
+        btnConfirm.disabled = false;
+        btnConfirm.classList.remove('opacity-50', 'cursor-not-allowed');
+      } else {
+        document.getElementById('submitScoreInput').value = '';
+        document.getElementById('submitMaxScoreInput').value = '10';
+        errEl.textContent = 'Hãy bấm nút "Nộp bài" ngay bên trong đề để hệ thống tự chấm và gửi điểm trước khi ghi BXH.';
+        errEl.classList.remove('hidden');
+        btnConfirm.disabled = true;
+        btnConfirm.classList.add('opacity-50', 'cursor-not-allowed');
+      }
+
+      document.getElementById('submitScoreModal').classList.remove('hidden');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function closeSubmitScoreModal() {
+      document.getElementById('submitScoreModal').classList.add('hidden');
+    }
+
+    window.addEventListener('message', (event) => {
+      if (!activeExamSession) return;
+      const payload = event.data;
+      if (payload && payload.type === 'EXAM_RESULT' && typeof payload.score === 'number') {
+        const maxS = typeof payload.maxScore === 'number' && payload.maxScore > 0 ? payload.maxScore : 10;
+        openSubmitScoreModal(payload.score, maxS);
+      }
+    });
+
+    function getLocalLeaderboard(docId) {
+      try {
+        const all = JSON.parse(localStorage.getItem('repo9a8_leaderboard') || '{}');
+        return Array.isArray(all[String(docId)]) ? all[String(docId)] : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveLocalLeaderboardEntry(entry) {
+      try {
+        const all = JSON.parse(localStorage.getItem('repo9a8_leaderboard') || '{}');
+        const key = String(entry.document_id);
+        const list = Array.isArray(all[key]) ? all[key] : [];
+        list.push(entry);
+        all[key] = list;
+        localStorage.setItem('repo9a8_leaderboard', JSON.stringify(all));
+      } catch (e) {}
+    }
+
+    function deleteLocalLeaderboardEntry(docId, entryId) {
+      try {
+        const all = JSON.parse(localStorage.getItem('repo9a8_leaderboard') || '{}');
+        const key = String(docId);
+        const list = Array.isArray(all[key]) ? all[key] : [];
+        all[key] = list.filter(item => String(item.id) !== String(entryId));
+        localStorage.setItem('repo9a8_leaderboard', JSON.stringify(all));
+      } catch (e) {}
+    }
+
+    async function submitLeaderboardScore(e) {
+      e.preventDefault();
+      if (!activeExamSession) return;
+
+      const errEl = document.getElementById('submitScoreError');
+      const btn = document.getElementById('btnConfirmSubmitScore');
+      errEl.classList.add('hidden');
+
+      if (!lastReceivedScore) {
+        errEl.textContent = 'Chưa nhận được điểm tự động từ đề thi. Hãy bấm "Nộp bài" bên trong đề trước.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+      const score = Number(lastReceivedScore.score);
+      const maxScore = Number(lastReceivedScore.maxScore) || 10;
+
+      if (Number.isNaN(score) || score < 0 || score > maxScore) {
+        errEl.textContent = `Điểm phải nằm trong khoảng 0 đến ${maxScore}.`;
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      const entry = {
+        id: 'local-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7),
+        document_id: String(activeExamSession.doc.id),
+        student_name: activeExamSession.studentName,
+        score,
+        max_score: maxScore,
+        duration_sec: activeExamSession.durationSec,
+        created_at: new Date().toISOString()
+      };
+
+      btn.disabled = true;
+      btn.textContent = 'Đang lưu...';
+
+      let savedToSupabase = false;
+      try {
+        const { error } = await supabaseClient
+          .from(LEADERBOARD_TABLE)
+          .insert([{
+            document_id: entry.document_id,
+            student_name: entry.student_name,
+            score: entry.score,
+            max_score: entry.max_score,
+            duration_sec: entry.duration_sec
+          }]);
+        if (!error) {
+          savedToSupabase = true;
+        }
+      } catch (err) {
+        savedToSupabase = false;
+      }
+
+      if (!savedToSupabase) {
+        saveLocalLeaderboardEntry(entry);
+      }
+
+      const docTitle = activeExamSession.doc.title;
+      closeSubmitScoreModal();
+      openResultModal({ ...entry, docTitle }, savedToSupabase);
+      closeExamModal();
+      document.getElementById('resultDocTitle').textContent = docTitle;
+
+      btn.disabled = false;
+      btn.textContent = 'Xác nhận nộp bài';
+    }
+
+    let lastResultDocId = null;
+
+    function openResultModal(entry, savedToSupabase) {
+      lastResultDocId = entry.document_id;
+      document.getElementById('resultDocTitle').textContent = activeExamSession?.doc?.title || '';
+      document.getElementById('resultStudentName').textContent = entry.student_name;
+      document.getElementById('resultScoreText').textContent = `${entry.score}/${entry.max_score}`;
+      document.getElementById('resultDurationText').textContent = formatDuration(entry.duration_sec);
+      document.getElementById('resultSaveStatus').textContent = savedToSupabase
+        ? 'Kết quả đã được lưu lên Bảng xếp hạng.'
+        : 'Kết quả đã được lưu tạm trên máy này.';
+      document.getElementById('resultModal').classList.remove('hidden');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function closeResultModal() {
+      document.getElementById('resultModal').classList.add('hidden');
+    }
+
+    async function viewLeaderboardFromResult() {
+      const docId = lastResultDocId;
+      closeResultModal();
+      if (docId) {
+        await openLeaderboardModal(docId);
+      }
+    }
+
+    async function openLeaderboardModal(docId) {
+      const doc = allDocuments.find(d => String(d.id) === String(docId));
+      currentLeaderboardDocId = docId;
+
+      document.getElementById('leaderboardDocTitle').textContent = doc ? doc.title : `Tài liệu #${docId}`;
+      const noticeEl = document.getElementById('leaderboardNotice');
+      const bodyEl = document.getElementById('leaderboardBody');
+      noticeEl.classList.add('hidden');
+      bodyEl.innerHTML = `<div class="text-center theme-muted text-sm py-8">Đang tải bảng xếp hạng...</div>`;
+      document.getElementById('leaderboardModal').classList.remove('hidden');
+      if (window.lucide) lucide.createIcons();
+
+      let entries = [];
+      let usingLocalFallback = false;
+
+      try {
+        const { data, error } = await supabaseClient
+          .from(LEADERBOARD_TABLE)
+          .select('*')
+          .eq('document_id', String(docId))
+          .order('score', { ascending: false })
+          .order('duration_sec', { ascending: true })
+          .limit(50);
+
+        if (error) {
+          usingLocalFallback = true;
+          entries = getLocalLeaderboard(docId);
+        } else {
+          entries = data || [];
+        }
+      } catch (err) {
+        usingLocalFallback = true;
+        entries = getLocalLeaderboard(docId);
+      }
+
+      if (usingLocalFallback) {
+        noticeEl.textContent = 'Đang hiển thị BXH cục bộ (chưa tìm thấy bảng leaderboard_entries trên Supabase).';
+        noticeEl.classList.remove('hidden');
+      }
+
+      entries.sort((a, b) => {
+        const ratioA = (a.max_score ? a.score / a.max_score : a.score);
+        const ratioB = (b.max_score ? b.score / b.max_score : b.score);
+        if (ratioB !== ratioA) return ratioB - ratioA;
+        return (a.duration_sec || 0) - (b.duration_sec || 0);
+      });
+
+      if (!entries.length) {
+        bodyEl.innerHTML = `<div class="theme-subtle border theme-border rounded-xl p-8 text-center theme-muted text-sm">Chưa có thí sinh nào nộp bài cho tài liệu này.</div>`;
+        return;
+      }
+
+      bodyEl.innerHTML = entries.map((item, idx) => {
+        const rankBadge = idx === 0 ? '🥇' : idx === 1 ? '🥈' : idx === 2 ? '🥉' : `#${idx + 1}`;
+        const deleteBtn = isAdmin
+          ? `<button onclick='deleteLeaderboardEntry(${jsQuote(item.id)}, ${jsQuote(String(docId))})' class="p-1.5 rounded-lg text-red-400 hover:bg-red-500/15 hover:text-red-500 transition" title="Xóa lượt nộp">
+              <i data-lucide="trash-2" class="w-4 h-4"></i>
+            </button>`
+          : '';
+
+        return `
+          <div class="flex items-center justify-between gap-3 px-4 py-3 rounded-xl theme-subtle border theme-border text-sm">
+            <div class="flex items-center gap-3 min-w-0">
+              <span class="w-8 text-center font-bold shrink-0">${rankBadge}</span>
+              <div class="min-w-0">
+                <div class="font-semibold truncate">${escapeHtml(item.student_name)}</div>
+                <div class="text-[11px] theme-muted">Thời gian: ${formatDuration(item.duration_sec || 0)}</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-3 shrink-0">
+              <span class="px-2.5 py-1 rounded-lg theme-badge font-bold text-xs">
+                ${escapeHtml(item.score)} / ${escapeHtml(item.max_score || 10)}
+              </span>
+              ${deleteBtn}
+            </div>
+          </div>
+        `;
+      }).join('');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function closeLeaderboardModal() {
+      document.getElementById('leaderboardModal').classList.add('hidden');
+      currentLeaderboardDocId = null;
+    }
+
+    async function deleteLeaderboardEntry(entryId, docId) {
+      if (!isAdmin) return openAuthModal();
+      if (!confirm('Xóa lượt nộp này khỏi BXH?')) return;
+
+      if (String(entryId).startsWith('local-')) {
+        deleteLocalLeaderboardEntry(docId, entryId);
+      } else {
+        const { error } = await supabaseClient.from(LEADERBOARD_TABLE).delete().eq('id', entryId);
+        if (error) {
+          showBanner('Lỗi xóa lượt nộp: ' + error.message, 'error');
+          return;
+        }
+      }
+      showBanner('Đã xóa lượt nộp khỏi BXH.', 'success');
+      await openLeaderboardModal(docId);
+    }
+
+    async function deleteDocument(id, filePath) {
+      if (!isAdmin) return openAuthModal();
+      if (!confirm('Bạn có chắc chắn muốn xóa tài liệu này không?')) return;
+
+      try {
+        if (filePath) {
+          await supabaseClient.storage.from(BUCKET_NAME).remove([filePath]);
+        }
+        const { error } = await supabaseClient.from('documents').delete().eq('id', id);
+        if (error) throw error;
+        showBanner('Đã xóa tài liệu.', 'success');
+        await loadDocuments();
+      } catch (err) {
+        showBanner('Lỗi xóa tài liệu: ' + (err.message || err), 'error');
+      }
+    }
+
+    function openEditModal(id) {
+      if (!isAdmin) return openAuthModal();
+      const doc = allDocuments.find(d => String(d.id) === String(id));
+      if (!doc) return;
+
+      renderEditSubjectOptions();
+      document.getElementById('editError').classList.add('hidden');
+      document.getElementById('editDocId').value = doc.id;
+      document.getElementById('editTitle').value = doc.title || '';
+      document.getElementById('editSubject').value = SUBJECTS.includes(doc.subject) ? doc.subject : 'Khác';
+      document.getElementById('editDesc').value = doc.description || '';
+
+      const htmlGroup = document.getElementById('editHtmlGroup');
+      const htmlArea = document.getElementById('editHtmlCode');
+      const isHtmlCode = doc.type === 'html_code' || !!doc.html_content;
+      if (isHtmlCode) {
+        htmlGroup.classList.remove('hidden');
+        htmlArea.value = doc.html_content || '';
+      } else {
+        htmlGroup.classList.add('hidden');
+        htmlArea.value = '';
+      }
+
+      document.getElementById('editModal').classList.remove('hidden');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function closeEditModal() {
+      document.getElementById('editModal').classList.add('hidden');
+    }
+
+    async function submitEdit(e) {
+      e.preventDefault();
+      if (!isAdmin) return openAuthModal();
+      const id = document.getElementById('editDocId').value;
+      const doc = allDocuments.find(d => String(d.id) === String(id));
+      if (!doc) return;
+
+      const errEl = document.getElementById('editError');
+      const btn = document.getElementById('btnSubmitEdit');
+      errEl.classList.add('hidden');
+
+      const title = document.getElementById('editTitle').value.trim();
+      const subject = document.getElementById('editSubject').value;
+      const description = document.getElementById('editDesc').value.trim();
+
+      const updatePayload = { title, subject, description };
+      if (doc.type === 'html_code' || !!doc.html_content) {
+        const code = document.getElementById('editHtmlCode').value.trim();
+        if (!code) {
+          errEl.textContent = 'Mã nguồn HTML không được để trống.';
+          errEl.classList.remove('hidden');
+          return;
+        }
+        updatePayload.html_content = code;
+        updatePayload.file_size = formatBytes(new Blob([code]).size);
+      }
+
+      btn.disabled = true;
+      btn.innerHTML = '<span>Đang lưu...</span>';
+
+      try {
+        const { error } = await supabaseClient
+          .from('documents')
+          .update(updatePayload)
+          .eq('id', id);
+        if (error) throw error;
+
+        closeEditModal();
+        showBanner('Đã cập nhật tiêu đề và thông tin tài liệu!', 'success');
+        await loadDocuments();
+      } catch (err) {
+        errEl.textContent = 'Lỗi cập nhật: ' + (err.message || err);
+        errEl.classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<span>Lưu thay đổi</span>';
+      }
+    }
+
+    function previewDoc(id) {
+      const doc = allDocuments.find(d => String(d.id) === String(id));
+      if (!doc || !doc.html_content) return;
+      document.getElementById('previewTitle').textContent = doc.title;
+      document.getElementById('previewFrame').srcdoc = injectMobileFriendlyStyles(doc.html_content);
+      document.getElementById('previewModal').classList.remove('hidden');
+    }
+
+    function closePreview() {
+      document.getElementById('previewModal').classList.add('hidden');
+      document.getElementById('previewFrame').srcdoc = '';
+    }
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      const savedTheme = localStorage.getItem('repo9a8_theme') || 'dark';
+      setTheme(savedTheme);
+
+      await loadSubjects();
+      renderFilters();
+      renderEditSubjectOptions();
+
+      const { data: { session } } = await supabaseClient.auth.getSession();
+      await checkAdminRole(session?.user || null);
+      await loadDocuments();
+
+      supabaseClient.auth.onAuthStateChange((_event, sess) => {
+        checkAdminRole(sess?.user || null);
+      });
+
+      if (window.lucide) lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
